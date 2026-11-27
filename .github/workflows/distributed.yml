@@ -1,0 +1,389 @@
+name: Experimento CIFAR-10 distribuido
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/distributed.yml'
+permissions:
+  contents: write
+concurrency:
+  group: gann-cifar10-distributed
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m src.distributed_experiment initialize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-0
+          path: state/
+          if-no-files-found: error
+      - name: Descargar CIFAR-10 oficial y verificar integridad
+        run: python -c "from torchvision.datasets import CIFAR10; CIFAR10('data', train=True, download=True)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+          if-no-files-found: error
+  baseline:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - run: python -m src.distributed_experiment worker --variant baseline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline
+          path: worker/
+          if-no-files-found: error
+  generation_1:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        variant: [elitism, no_elitism]
+        individual: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-0
+          path: state/
+      - run: python -m src.distributed_experiment worker --variant ${{ matrix.variant }} --generation 1 --individual ${{ matrix.individual }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-g1-${{ matrix.variant }}-${{ matrix.individual }}
+          path: worker/
+          if-no-files-found: error
+  aggregate_1:
+    needs: generation_1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-0
+          path: state/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eval-g1-*
+          path: evaluations/
+      - run: python -m src.distributed_experiment aggregate --generation 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-1
+          path: state/
+          if-no-files-found: error
+  generation_2:
+    needs: aggregate_1
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        variant: [elitism, no_elitism]
+        individual: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-1
+          path: state/
+      - run: python -m src.distributed_experiment worker --variant ${{ matrix.variant }} --generation 2 --individual ${{ matrix.individual }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-g2-${{ matrix.variant }}-${{ matrix.individual }}
+          path: worker/
+          if-no-files-found: error
+  aggregate_2:
+    needs: generation_2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-1
+          path: state/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eval-g2-*
+          path: evaluations/
+      - run: python -m src.distributed_experiment aggregate --generation 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-2
+          path: state/
+          if-no-files-found: error
+  generation_3:
+    needs: aggregate_2
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        variant: [elitism, no_elitism]
+        individual: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-2
+          path: state/
+      - run: python -m src.distributed_experiment worker --variant ${{ matrix.variant }} --generation 3 --individual ${{ matrix.individual }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-g3-${{ matrix.variant }}-${{ matrix.individual }}
+          path: worker/
+          if-no-files-found: error
+  aggregate_3:
+    needs: generation_3
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-2
+          path: state/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eval-g3-*
+          path: evaluations/
+      - run: python -m src.distributed_experiment aggregate --generation 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-3
+          path: state/
+          if-no-files-found: error
+  generation_4:
+    needs: aggregate_3
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        variant: [elitism, no_elitism]
+        individual: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-3
+          path: state/
+      - run: python -m src.distributed_experiment worker --variant ${{ matrix.variant }} --generation 4 --individual ${{ matrix.individual }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-g4-${{ matrix.variant }}-${{ matrix.individual }}
+          path: worker/
+          if-no-files-found: error
+  aggregate_4:
+    needs: generation_4
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-3
+          path: state/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eval-g4-*
+          path: evaluations/
+      - run: python -m src.distributed_experiment aggregate --generation 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-4
+          path: state/
+          if-no-files-found: error
+  generation_5:
+    needs: aggregate_4
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        variant: [elitism, no_elitism]
+        individual: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: cifar10-data
+          path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-4
+          path: state/
+      - run: python -m src.distributed_experiment worker --variant ${{ matrix.variant }} --generation 5 --individual ${{ matrix.individual }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-g5-${{ matrix.variant }}-${{ matrix.individual }}
+          path: worker/
+          if-no-files-found: error
+  aggregate_5:
+    needs: generation_5
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-4
+          path: state/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eval-g5-*
+          path: evaluations/
+      - run: python -m src.distributed_experiment aggregate --generation 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-5
+          path: state/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-experiment
+          path: results/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-models
+          path: final_models/
+          if-no-files-found: error
+  publish:
+    needs: [aggregate_5, baseline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install matplotlib pandas nbformat nbconvert ipykernel ipywidgets torchview graphviz
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-experiment
+          path: results/
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-models
+          path: final_models/
+      - uses: actions/download-artifact@v4
+        with:
+          name: baseline
+          path: baseline/
+      - run: python -m src.distributed_experiment report
+      - name: Guardar resultados verificados
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f results/
+          git commit -m 'results: 101 evaluaciones reales CIFAR-10 y pesos finales'
+          git push origin HEAD:main
+      - name: Ejecutar notebook sobre resultados guardados
+        run: |
+          python - <<'PY'
+          import nbformat
+          p='notebooks/Proyecto_4_GANN_CIFAR10.ipynb'
+          n=nbformat.read(p,as_version=4)
+          for c in n.cells:
+              if c.cell_type=='code':
+                  c.source=c.source.replace('RUN_FULL = True','RUN_FULL = False')
+                  c.source=c.source.replace("importlib.util.find_spec('google.colab') is not None","'google.colab' in sys.modules")
+          nbformat.write(n,p)
+          PY
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 notebooks/Proyecto_4_GANN_CIFAR10.ipynb
+      - name: Publicar notebook ejecutado
+        run: |
+          git add notebooks/Proyecto_4_GANN_CIFAR10.ipynb
+          git commit -m 'docs: notebook con resultados reales ejecutados'
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-completa
+          path: results/
+          if-no-files-found: error
+
