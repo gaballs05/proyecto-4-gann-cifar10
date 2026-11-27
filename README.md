@@ -67,9 +67,55 @@ La ejecución estructural en PyTorch 2.10.0 (CPU) verificó diez individuos de l
 | 08 | 3 | 32, 64, 64 | 5 × 5 | 156 810 |
 | 01 | 4 | 32, 32, 128, 64 | 3 × 3 | 121 578 |
 
-Estos valores corresponden a la estructura de las redes. El análisis del fitness requiere completar el entrenamiento sobre CIFAR-10; todavía no se reportan métricas de clasificación.
+Estos valores corresponden a la estructura de las redes; las métricas experimentales obtenidas mediante entrenamiento se presentan a continuación.
 
-## 4. Desarrollo del proyecto
+## 4. Resultados experimentales
+
+Se completaron las 101 evaluaciones (50 con elitismo, 50 sin elitismo y una CNN de referencia), con cinco épocas por evaluación. La [ejecución distribuida](https://github.com/gaballs05/proyecto-4-gann-cifar10/actions/runs/46052329977) finalizó correctamente, incluidos los trabajos de consolidación y publicación.
+
+| Modelo | Accuracy de validación | Diferencia frente a la referencia |
+|---|---:|---:|
+| Búsqueda con elitismo | 53.90 % | +11.35 puntos porcentuales |
+| Búsqueda sin elitismo | 53.25 % | +10.70 puntos porcentuales |
+| CNN de referencia | 42.55 % | — |
+
+![Comparación experimental](results/comparison.png)
+
+*Figura 3. Precisión de validación de los modelos seleccionados y de la CNN de referencia.*
+
+### 4.1 Evolución del fitness
+
+| Generación | Máximo con elitismo | Promedio con elitismo | Máximo sin elitismo | Promedio sin elitismo |
+|---:|---:|---:|---:|---:|
+| 1 | 45.35 % | 40.83 % | 45.25 % | 40.40 % |
+| 2 | 51.50 % | 42.04 % | 42.85 % | 38.98 % |
+| 3 | 52.40 % | 45.13 % | 51.95 % | 43.70 % |
+| 4 | 52.40 % | 45.28 % | 51.95 % | 41.86 % |
+| 5 | 53.90 % | 47.84 % | 53.25 % | 40.82 % |
+
+![Evolución del fitness máximo y promedio](results/fitness.png)
+
+*Figura 4. Evolución observada durante las cinco generaciones de cada variante.*
+
+### 4.2 Arquitectura ganadora
+
+La configuración con mayor precisión de validación corresponde a cuatro bloques convolucionales, con 64, 64, 32 y 128 filtros respectivamente, kernels de 5 × 5, max pooling, dropout de 0.33094 y una tasa de aprendizaje de 0.0025653.
+
+![Arquitecturas de la quinta generación con elitismo](results/elitism_generation_5.png)
+
+*Figura 5. Arquitecturas de la quinta generación con elitismo.*
+
+Las figuras de todas las generaciones se encuentran en [results](results/). Los pesos finales de los tres modelos están disponibles en [results/models](results/models/).
+
+## 5. Discusión y conclusiones
+
+En esta ejecución, ambas estrategias de búsqueda superaron la CNN manual. La variante con elitismo obtuvo una precisión máxima 0.65 puntos porcentuales superior a la variante sin elitismo y un promedio final 7.02 puntos superior. En la variante sin elitismo, el máximo descendió en la segunda generación antes de recuperarse; el promedio también fluctuó. Estos resultados ilustran el efecto de preservar candidatos competitivos, sin demostrar una superioridad universal del elitismo.
+
+La búsqueda permitió descubrir arquitecturas e hiperparámetros sin fijarlos manualmente de antemano. Los resultados corresponden a la partición de validación de 2 000 imágenes, no al conjunto de prueba independiente. Una sola ejecución por estrategia, cinco épocas por modelo y el subconjunto de entrenamiento limitan la generalización estadística de las conclusiones. Las métricas deben interpretarse dentro de ese presupuesto experimental.
+
+Los registros completos permiten reproducir el análisis: [comparación](results/comparison.csv), [individuos con elitismo](results/elitism_individuals.csv), [individuos sin elitismo](results/no_elitism_individuals.csv), [generaciones con elitismo](results/elitism_generations.csv) y [generaciones sin elitismo](results/no_elitism_generations.csv).
+
+## 6. Desarrollo del proyecto
 
 El [Jupyter Notebook](notebooks/Proyecto_4_GANN_CIFAR10.ipynb) integra el fundamento teórico, la implementación, el análisis de arquitecturas y el protocolo experimental.
 
