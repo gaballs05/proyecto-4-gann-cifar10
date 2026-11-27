@@ -1,0 +1,32 @@
+{
+  "accuracy": 42.55,
+  "correct": 851,
+  "validation_count": 2000,
+  "train_loss": [
+    2.0697609130859376,
+    1.8295025810241698,
+    1.700577470779419,
+    1.6339431215286255,
+    1.570433464050293
+  ],
+  "elapsed_seconds": 12.74,
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "seed": 42,
+  "chromosome": {
+    "blocks": 3,
+    "filters": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel": 3,
+    "pooling": "max",
+    "dropout": 0.25,
+    "learning_rate": 0.001
+  },
+  "variant": "baseline",
+  "generation": 0,
+  "individual": 1
+}

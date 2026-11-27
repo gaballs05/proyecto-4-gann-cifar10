@@ -1,0 +1,1696 @@
+{
+  "history": [
+    {
+      "generation": 1,
+      "best_accuracy": 45.25,
+      "average_accuracy": 40.4,
+      "best_chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.27968361851354145,
+        "learning_rate": 0.00036006542157995136
+      }
+    },
+    {
+      "generation": 2,
+      "best_accuracy": 42.85,
+      "average_accuracy": 38.980000000000004,
+      "best_chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      }
+    },
+    {
+      "generation": 3,
+      "best_accuracy": 51.95,
+      "average_accuracy": 43.7,
+      "best_chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      }
+    },
+    {
+      "generation": 4,
+      "best_accuracy": 51.95,
+      "average_accuracy": 41.855000000000004,
+      "best_chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      }
+    },
+    {
+      "generation": 5,
+      "best_accuracy": 53.25,
+      "average_accuracy": 40.82,
+      "best_chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0018015575504353187
+      }
+    }
+  ],
+  "individuals": [
+    {
+      "accuracy": 39.15,
+      "correct": 783,
+      "validation_count": 2000,
+      "train_loss": [
+        2.197718669319153,
+        1.9941147661209107,
+        1.8734562408447266,
+        1.7818444021224975,
+        1.7042022365570069
+      ],
+      "elapsed_seconds": 12.54,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          128,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.15581517141005757,
+        "learning_rate": 0.00016032097757088805
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 1
+    },
+    {
+      "accuracy": 41.55,
+      "correct": 831,
+      "validation_count": 2000,
+      "train_loss": [
+        2.074991429901123,
+        1.822377140045166,
+        1.676151535987854,
+        1.6058512340545654,
+        1.5389433485031128
+      ],
+      "elapsed_seconds": 39.15,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          32,
+          128,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.137478095944637,
+        "learning_rate": 0.0002919589457615097
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 2
+    },
+    {
+      "accuracy": 45.25,
+      "correct": 905,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0339702198028564,
+        1.7782086875915528,
+        1.618180048751831,
+        1.5279516647338867,
+        1.4449227842330932
+      ],
+      "elapsed_seconds": 36.29,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.27968361851354145,
+        "learning_rate": 0.00036006542157995136
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 3
+    },
+    {
+      "accuracy": 42.3,
+      "correct": 846,
+      "validation_count": 2000,
+      "train_loss": [
+        2.013694118118286,
+        1.789813288116455,
+        1.6741652669906617,
+        1.6042368635177613,
+        1.5412787300109863
+      ],
+      "elapsed_seconds": 25.6,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          128,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 4
+    },
+    {
+      "accuracy": 37.25,
+      "correct": 745,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0698908306121826,
+        1.8956817262649537,
+        1.8258289417266846,
+        1.7871853954315187,
+        1.7522848323822022
+      ],
+      "elapsed_seconds": 23.78,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          64,
+          32,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.4228513093097521,
+        "learning_rate": 0.002880471439021561
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 5
+    },
+    {
+      "accuracy": 42.05,
+      "correct": 841,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0106670234680175,
+        1.7529278196334839,
+        1.6363168016433716,
+        1.5647271350860597,
+        1.5065005142211914
+      ],
+      "elapsed_seconds": 26.49,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          64,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.3309408581027048,
+        "learning_rate": 0.0025653325543302462
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 6
+    },
+    {
+      "accuracy": 36.9,
+      "correct": 738,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1651871852874756,
+        2.0234952407836913,
+        1.9453300539016725,
+        1.8803302387237548,
+        1.8242975578308105
+      ],
+      "elapsed_seconds": 37.38,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          128,
+          32,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.2520504900156665,
+        "learning_rate": 0.0008069016522267499
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 7
+    },
+    {
+      "accuracy": 37.75,
+      "correct": 755,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1644671588897704,
+        1.9631738998413086,
+        1.8576718353271484,
+        1.7842590518951416,
+        1.7404224590301514
+      ],
+      "elapsed_seconds": 51.08,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          64,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3436524022667953,
+        "learning_rate": 0.00021992636512303416
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 8
+    },
+    {
+      "accuracy": 41.95,
+      "correct": 839,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0936303359985353,
+        1.8643810997009278,
+        1.7578079349517823,
+        1.634422890472412,
+        1.6259433807373047
+      ],
+      "elapsed_seconds": 30.66,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.004849576788635621
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 9
+    },
+    {
+      "accuracy": 39.85,
+      "correct": 797,
+      "validation_count": 2000,
+      "train_loss": [
+        2.070396748924255,
+        1.890409344482422,
+        1.7871068759918214,
+        1.7250800329208373,
+        1.6854577377319335
+      ],
+      "elapsed_seconds": 8.35,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.1843931374345306,
+        "learning_rate": 0.007688107170485241
+      },
+      "variant": "no_elitism",
+      "generation": 1,
+      "individual": 10
+    },
+    {
+      "accuracy": 42.85,
+      "correct": 857,
+      "validation_count": 2000,
+      "train_loss": [
+        2.078426022720337,
+        1.7837236486434938,
+        1.6269223054885864,
+        1.5165263523101806,
+        1.4512374338150025
+      ],
+      "elapsed_seconds": 53.35,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 1
+    },
+    {
+      "accuracy": 35.4,
+      "correct": 708,
+      "validation_count": 2000,
+      "train_loss": [
+        2.2414951877593996,
+        2.0520880657196043,
+        1.9412912311553956,
+        1.84863821144104,
+        1.8027898738861083
+      ],
+      "elapsed_seconds": 43.63,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          128,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.004849576788635621
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 2
+    },
+    {
+      "accuracy": 39.45,
+      "correct": 789,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1142287998199465,
+        1.8013641468048096,
+        1.6790242656707763,
+        1.6044436603546142,
+        1.5642370368957519
+      ],
+      "elapsed_seconds": 170.66,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.137478095944637,
+        "learning_rate": 0.0025653325543302462
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 3
+    },
+    {
+      "accuracy": 41.0,
+      "correct": 820,
+      "validation_count": 2000,
+      "train_loss": [
+        2.058623684310913,
+        1.7895639310836793,
+        1.6595330163955688,
+        1.565248065185547,
+        1.491105449295044
+      ],
+      "elapsed_seconds": 55.05,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          128,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 4
+    },
+    {
+      "accuracy": 41.0,
+      "correct": 820,
+      "validation_count": 2000,
+      "train_loss": [
+        2.123853924369812,
+        1.8962471641540528,
+        1.751665163421631,
+        1.6270452363967896,
+        1.5676192150115966
+      ],
+      "elapsed_seconds": 14.47,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 5
+    },
+    {
+      "accuracy": 36.55,
+      "correct": 731,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1853873649597166,
+        1.9328834491729736,
+        1.8082428483963013,
+        1.7184269958496095,
+        1.6879885618209838
+      ],
+      "elapsed_seconds": 75.62,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.004849576788635621
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 6
+    },
+    {
+      "accuracy": 32.7,
+      "correct": 654,
+      "validation_count": 2000,
+      "train_loss": [
+        2.191870850753784,
+        2.061709910583496,
+        2.00307805519104,
+        1.9580902158737183,
+        1.9168811832427979
+      ],
+      "elapsed_seconds": 18.14,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          128,
+          64,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.27968361851354145,
+        "learning_rate": 0.00036006542157995136
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 7
+    },
+    {
+      "accuracy": 42.15,
+      "correct": 843,
+      "validation_count": 2000,
+      "train_loss": [
+        1.99452997341156,
+        1.8199741622924805,
+        1.7124794151306153,
+        1.6566538833618165,
+        1.6076259563446045
+      ],
+      "elapsed_seconds": 22.93,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          64,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 8
+    },
+    {
+      "accuracy": 40.55,
+      "correct": 811,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0730749965667723,
+        1.8695397539138794,
+        1.7334200750350952,
+        1.643590043258667,
+        1.5736697036743164
+      ],
+      "elapsed_seconds": 31.71,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.003569020736419399
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 9
+    },
+    {
+      "accuracy": 38.15,
+      "correct": 763,
+      "validation_count": 2000,
+      "train_loss": [
+        2.223652987289429,
+        2.085015315246582,
+        1.9724457872390746,
+        1.8849220197677612,
+        1.8211010828018188
+      ],
+      "elapsed_seconds": 33.64,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.4298689487702384,
+        "learning_rate": 0.00036006542157995136
+      },
+      "variant": "no_elitism",
+      "generation": 2,
+      "individual": 10
+    },
+    {
+      "accuracy": 42.25,
+      "correct": 845,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1419920192718505,
+        1.9099401369094848,
+        1.743867156791687,
+        1.6740407398223878,
+        1.6023031610488891
+      ],
+      "elapsed_seconds": 47.21,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0014576306880530467
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 1
+    },
+    {
+      "accuracy": 44.85,
+      "correct": 897,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0803747892379763,
+        1.8257084686279297,
+        1.6959068077087402,
+        1.6224062931060792,
+        1.5139788816452027
+      ],
+      "elapsed_seconds": 14.39,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.2712405379428521,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 2
+    },
+    {
+      "accuracy": 40.55,
+      "correct": 811,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0360231218338014,
+        1.841851286315918,
+        1.7099504451751708,
+        1.6429206516265868,
+        1.5844836639404296
+      ],
+      "elapsed_seconds": 16.73,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.14350824821682096,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 3
+    },
+    {
+      "accuracy": 41.4,
+      "correct": 828,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0442771997451783,
+        1.8619471027374268,
+        1.7508889434814454,
+        1.7013022190093994,
+        1.6627011095046997
+      ],
+      "elapsed_seconds": 17.24,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 4
+    },
+    {
+      "accuracy": 42.35,
+      "correct": 847,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0660672557830813,
+        1.7924922147750855,
+        1.6337196477890015,
+        1.5349260875701904,
+        1.4544033256530762
+      ],
+      "elapsed_seconds": 32.71,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          64,
+          64,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 5
+    },
+    {
+      "accuracy": 42.45,
+      "correct": 849,
+      "validation_count": 2000,
+      "train_loss": [
+        1.994581687927246,
+        1.8200231031417846,
+        1.713231362915039,
+        1.657216453742981,
+        1.6090654027938842
+      ],
+      "elapsed_seconds": 18.84,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          64,
+          32,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 6
+    },
+    {
+      "accuracy": 51.95,
+      "correct": 1039,
+      "validation_count": 2000,
+      "train_loss": [
+        1.996351204109192,
+        1.6985540334701539,
+        1.525812937927246,
+        1.4098223150253295,
+        1.3050389806747436
+      ],
+      "elapsed_seconds": 48.66,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 7
+    },
+    {
+      "accuracy": 42.85,
+      "correct": 857,
+      "validation_count": 2000,
+      "train_loss": [
+        2.078426022720337,
+        1.7837236486434938,
+        1.6269223054885864,
+        1.5165263523101806,
+        1.4512374338150025
+      ],
+      "elapsed_seconds": 92.35,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 8
+    },
+    {
+      "accuracy": 46.45,
+      "correct": 929,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0732271495819092,
+        1.786647373008728,
+        1.6150043308258057,
+        1.4960081705093384,
+        1.4407687469482422
+      ],
+      "elapsed_seconds": 143.43,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 9
+    },
+    {
+      "accuracy": 41.9,
+      "correct": 838,
+      "validation_count": 2000,
+      "train_loss": [
+        2.093269258117676,
+        1.848307459831238,
+        1.7427968076705933,
+        1.6555262088775635,
+        1.603190710258484
+      ],
+      "elapsed_seconds": 80.91,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          64,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.003569020736419399
+      },
+      "variant": "no_elitism",
+      "generation": 3,
+      "individual": 10
+    },
+    {
+      "accuracy": 32.3,
+      "correct": 646,
+      "validation_count": 2000,
+      "train_loss": [
+        2.4943590953826904,
+        2.116662093734741,
+        1.9970470748901368,
+        1.9107489093780519,
+        1.8468032085418702
+      ],
+      "elapsed_seconds": 138.97,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          64,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.007681363549730368
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 1
+    },
+    {
+      "accuracy": 46.25,
+      "correct": 925,
+      "validation_count": 2000,
+      "train_loss": [
+        2.092902776145935,
+        1.826518439102173,
+        1.6710959548950195,
+        1.5716469665527344,
+        1.5011847204208375
+      ],
+      "elapsed_seconds": 96.17,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 2
+    },
+    {
+      "accuracy": 9.95,
+      "correct": 199,
+      "validation_count": 2000,
+      "train_loss": [
+        2.308508224105835,
+        2.3032617008209226,
+        2.3031265396118163,
+        2.302940751647949,
+        2.3028692867279053
+      ],
+      "elapsed_seconds": 17.44,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          64,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3449327773954409,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 3
+    },
+    {
+      "accuracy": 47.15,
+      "correct": 943,
+      "validation_count": 2000,
+      "train_loss": [
+        2.017480348396301,
+        1.7495010553359986,
+        1.6148934589385986,
+        1.5032998994827271,
+        1.450514296722412
+      ],
+      "elapsed_seconds": 67.62,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          128
+        ],
+        "kernel": 3,
+        "pooling": "avg",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 4
+    },
+    {
+      "accuracy": 43.25,
+      "correct": 865,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0448186138153077,
+        1.7811589414596558,
+        1.6489441900253297,
+        1.589568277168274,
+        1.5217120786666871
+      ],
+      "elapsed_seconds": 52.71,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 5
+    },
+    {
+      "accuracy": 44.55,
+      "correct": 891,
+      "validation_count": 2000,
+      "train_loss": [
+        2.056282033157349,
+        1.7868730937957764,
+        1.6542200296401977,
+        1.568825784111023,
+        1.5073507873535157
+      ],
+      "elapsed_seconds": 25.14,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.2712405379428521,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 6
+    },
+    {
+      "accuracy": 51.0,
+      "correct": 1020,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0363340322494508,
+        1.752566399383545,
+        1.5863201419830322,
+        1.5044263027191163,
+        1.39109874458313
+      ],
+      "elapsed_seconds": 13.92,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0018015575504353187
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 7
+    },
+    {
+      "accuracy": 51.95,
+      "correct": 1039,
+      "validation_count": 2000,
+      "train_loss": [
+        1.996351204109192,
+        1.6985540334701539,
+        1.525812937927246,
+        1.4098223150253295,
+        1.3050389806747436
+      ],
+      "elapsed_seconds": 54.11,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 8
+    },
+    {
+      "accuracy": 41.75,
+      "correct": 835,
+      "validation_count": 2000,
+      "train_loss": [
+        2.094264136314392,
+        1.8204306245803834,
+        1.6973129585266113,
+        1.6021395101547242,
+        1.508242380142212
+      ],
+      "elapsed_seconds": 59.3,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          128,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.2712405379428521,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 9
+    },
+    {
+      "accuracy": 50.4,
+      "correct": 1008,
+      "validation_count": 2000,
+      "train_loss": [
+        1.9928251434326172,
+        1.6966436922073365,
+        1.510215453338623,
+        1.4016339923858643,
+        1.286453598022461
+      ],
+      "elapsed_seconds": 39.24,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 4,
+      "individual": 10
+    },
+    {
+      "accuracy": 38.85,
+      "correct": 777,
+      "validation_count": 2000,
+      "train_loss": [
+        2.094517797470093,
+        1.9087406665802003,
+        1.8198382343292236,
+        1.7691972925186157,
+        1.7432327819824218
+      ],
+      "elapsed_seconds": 12.87,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          32,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 1
+    },
+    {
+      "accuracy": 40.35,
+      "correct": 807,
+      "validation_count": 2000,
+      "train_loss": [
+        2.1287869609832764,
+        1.906076561164856,
+        1.7973619262695313,
+        1.7034268327713014,
+        1.6041586429595946
+      ],
+      "elapsed_seconds": 52.21,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          64,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 2
+    },
+    {
+      "accuracy": 50.75,
+      "correct": 1015,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0480252531051635,
+        1.7617448970794678,
+        1.6050309600830077,
+        1.5060854448318481,
+        1.423056593132019
+      ],
+      "elapsed_seconds": 34.75,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0018015575504353187
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 3
+    },
+    {
+      "accuracy": 53.25,
+      "correct": 1065,
+      "validation_count": 2000,
+      "train_loss": [
+        1.9787345655441284,
+        1.6844585411071777,
+        1.5052869533538817,
+        1.3876566123962402,
+        1.2707402904510499
+      ],
+      "elapsed_seconds": 82.12,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0018015575504353187
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 4
+    },
+    {
+      "accuracy": 38.3,
+      "correct": 766,
+      "validation_count": 2000,
+      "train_loss": [
+        2.2103043853759767,
+        1.9384832693099976,
+        1.7920586864471435,
+        1.7274879556655884,
+        1.6673631519317627
+      ],
+      "elapsed_seconds": 32.89,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 5
+    },
+    {
+      "accuracy": 46.25,
+      "correct": 925,
+      "validation_count": 2000,
+      "train_loss": [
+        2.092902776145935,
+        1.826518439102173,
+        1.6710959548950195,
+        1.5716469665527344,
+        1.5011847204208375
+      ],
+      "elapsed_seconds": 90.26,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          64,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 6
+    },
+    {
+      "accuracy": 38.9,
+      "correct": 778,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0957851064682007,
+        1.8441004432678223,
+        1.7542134771347047,
+        1.668308112335205,
+        1.6359243118286133
+      ],
+      "elapsed_seconds": 170.66,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          128,
+          32,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 7
+    },
+    {
+      "accuracy": 9.95,
+      "correct": 199,
+      "validation_count": 2000,
+      "train_loss": [
+        2.3097962997436525,
+        2.3030903018951414,
+        2.3028544704437257,
+        2.3028352783203125,
+        2.3028464771270754
+      ],
+      "elapsed_seconds": 95.17,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.2712405379428521,
+        "learning_rate": 0.003790099737885569
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 8
+    },
+    {
+      "accuracy": 39.55,
+      "correct": 791,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0810480024337767,
+        1.826694369316101,
+        1.711867396736145,
+        1.6346046474456788,
+        1.5628699401855468
+      ],
+      "elapsed_seconds": 54.72,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 9
+    },
+    {
+      "accuracy": 52.05,
+      "correct": 1041,
+      "validation_count": 2000,
+      "train_loss": [
+        2.0226647521972656,
+        1.7257608762741088,
+        1.5692408769607544,
+        1.4687265409469605,
+        1.390842381286621
+      ],
+      "elapsed_seconds": 44.71,
+      "torch_version": "2.15.0+cpu",
+      "device": "cpu",
+      "seed": 42,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "variant": "no_elitism",
+      "generation": 5,
+      "individual": 10
+    }
+  ]
+}

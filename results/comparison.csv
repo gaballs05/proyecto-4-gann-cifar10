@@ -1,0 +1,4 @@
+model,validation_accuracy,historical_best
+elitism,53.9,53.9
+no_elitism,53.25,53.25
+baseline,42.55,

@@ -1,0 +1,6 @@
+generation,best_accuracy,average_accuracy,best_chromosome
+1,45.35,40.825,"{'blocks': 4, 'filters': [32, 128, 32, 128], 'kernel': 5, 'pooling': 'max', 'dropout': 0.27968361851354145, 'learning_rate': 0.00036006542157995136}"
+2,51.5,42.04,"{'blocks': 4, 'filters': [64, 64, 32, 128], 'kernel': 5, 'pooling': 'max', 'dropout': 0.3309408581027048, 'learning_rate': 0.0025653325543302462}"
+3,52.4,45.125,"{'blocks': 4, 'filters': [64, 64, 32, 128], 'kernel': 5, 'pooling': 'max', 'dropout': 0.3309408581027048, 'learning_rate': 0.0025653325543302462}"
+4,52.4,45.275,"{'blocks': 4, 'filters': [64, 64, 32, 128], 'kernel': 5, 'pooling': 'max', 'dropout': 0.3309408581027048, 'learning_rate': 0.0025653325543302462}"
+5,53.9,47.839999999999996,"{'blocks': 4, 'filters': [64, 64, 32, 128], 'kernel': 5, 'pooling': 'max', 'dropout': 0.3309408581027048, 'learning_rate': 0.0025653325543302462}"
