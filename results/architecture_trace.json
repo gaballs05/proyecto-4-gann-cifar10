@@ -1,0 +1,394 @@
+{
+  "torch": "2.10.0+cpu",
+  "device": "cpu",
+  "seed": 42,
+  "validated_combinations": 12,
+  "scope": "Construcción y propagación de la arquitectura. No se calcula fitness.",
+  "population": [
+    {
+      "individual": 1,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          128,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.15581517141005757,
+        "learning_rate": 0.00016032097757088805
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          32,
+          8,
+          8
+        ],
+        [
+          128,
+          4,
+          4
+        ],
+        [
+          64,
+          2,
+          2
+        ]
+      ],
+      "trainable_parameters": 121578,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 2,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          128,
+          32,
+          128,
+          64
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.137478095944637,
+        "learning_rate": 0.0002919589457615097
+      },
+      "pool_outputs": [
+        [
+          128,
+          16,
+          16
+        ],
+        [
+          32,
+          8,
+          8
+        ],
+        [
+          128,
+          4,
+          4
+        ],
+        [
+          64,
+          2,
+          2
+        ]
+      ],
+      "trainable_parameters": 151914,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 3,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          128,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.27968361851354145,
+        "learning_rate": 0.00036006542157995136
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          128,
+          8,
+          8
+        ],
+        [
+          32,
+          4,
+          4
+        ],
+        [
+          128,
+          2,
+          2
+        ]
+      ],
+      "trainable_parameters": 311210,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 4,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          128,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.18612550484303553,
+        "learning_rate": 0.0033650247126071754
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          128,
+          8,
+          8
+        ]
+      ],
+      "trainable_parameters": 106250,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 5,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          64,
+          32,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.4228513093097521,
+        "learning_rate": 0.002880471439021561
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          64,
+          8,
+          8
+        ]
+      ],
+      "trainable_parameters": 54346,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 6,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          64,
+          32,
+          128
+        ],
+        "kernel": 5,
+        "pooling": "avg",
+        "dropout": 0.3309408581027048,
+        "learning_rate": 0.0025653325543302462
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          64,
+          8,
+          8
+        ],
+        [
+          32,
+          4,
+          4
+        ],
+        [
+          128,
+          2,
+          2
+        ]
+      ],
+      "trainable_parameters": 208746,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 7,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          128,
+          32,
+          64,
+          32
+        ],
+        "kernel": 3,
+        "pooling": "max",
+        "dropout": 0.2520504900156665,
+        "learning_rate": 0.0008069016522267499
+      },
+      "pool_outputs": [
+        [
+          128,
+          16,
+          16
+        ],
+        [
+          32,
+          8,
+          8
+        ]
+      ],
+      "trainable_parameters": 40810,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 8,
+      "chromosome": {
+        "blocks": 3,
+        "filters": [
+          32,
+          64,
+          64,
+          32
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3436524022667953,
+        "learning_rate": 0.00021992636512303416
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          64,
+          8,
+          8
+        ],
+        [
+          64,
+          4,
+          4
+        ]
+      ],
+      "trainable_parameters": 156810,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 9,
+      "chromosome": {
+        "blocks": 4,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.3738457003959499,
+        "learning_rate": 0.004849576788635621
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          32,
+          8,
+          8
+        ],
+        [
+          64,
+          4,
+          4
+        ],
+        [
+          64,
+          2,
+          2
+        ]
+      ],
+      "trainable_parameters": 182442,
+      "output": [
+        1,
+        10
+      ]
+    },
+    {
+      "individual": 10,
+      "chromosome": {
+        "blocks": 2,
+        "filters": [
+          32,
+          32,
+          64,
+          64
+        ],
+        "kernel": 5,
+        "pooling": "max",
+        "dropout": 0.1843931374345306,
+        "learning_rate": 0.007688107170485241
+      },
+      "pool_outputs": [
+        [
+          32,
+          16,
+          16
+        ],
+        [
+          32,
+          8,
+          8
+        ]
+      ],
+      "trainable_parameters": 28394,
+      "output": [
+        1,
+        10
+      ]
+    }
+  ]
+}
