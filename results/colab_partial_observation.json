@@ -1,0 +1,39 @@
+{
+  "status": "partial",
+  "source": "Google Colab — observed notebook cell output",
+  "notebook": "notebooks/Proyecto_4_GANN_CIFAR10.ipynb",
+  "environment": {
+    "device": "cpu",
+    "pytorch": "2.14.1+cpu",
+    "cuda_available": false
+  },
+  "dataset": {
+    "name": "CIFAR-10",
+    "download_completed": true,
+    "train_size": 10000,
+    "validation_size": 2000
+  },
+  "protocol": {
+    "population": 10,
+    "generations": 5,
+    "epochs": 5,
+    "mutation_rate": 0.15,
+    "seed": 42
+  },
+  "architecture_verification": {
+    "initial_individuals": 10,
+    "additional_combinations": 12,
+    "passed": true
+  },
+  "observed_evaluations": [
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 1,
+      "validation_accuracy_pct": 38.95,
+      "console_output": "Gen 1/5 | CNN 1/10 | 38.95%"
+    }
+  ],
+  "full_experiment_completed": false,
+  "limitation": "Browser execution reached its budget while training was in progress. Subsequent evaluations, final results, plots and model weights were not available for verification. The record transcribes the observed Colab output; it is not the original experiment JSON."
+}
