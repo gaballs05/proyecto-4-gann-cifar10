@@ -32,8 +32,43 @@
       "individual": 1,
       "validation_accuracy_pct": 38.95,
       "console_output": "Gen 1/5 | CNN 1/10 | 38.95%"
+    },
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 2,
+      "validation_accuracy_pct": 41.95,
+      "console_output": "Gen 1/5 | CNN 2/10 | 41.95%"
+    },
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 3,
+      "validation_accuracy_pct": 45.05,
+      "console_output": "Gen 1/5 | CNN 3/10 | 45.05%"
+    },
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 4,
+      "validation_accuracy_pct": 42.7,
+      "console_output": "Gen 1/5 | CNN 4/10 | 42.70%"
+    },
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 5,
+      "validation_accuracy_pct": 37.35,
+      "console_output": "Gen 1/5 | CNN 5/10 | 37.35%"
+    },
+    {
+      "variant": "elitism",
+      "generation": 1,
+      "individual": 6,
+      "validation_accuracy_pct": 44.2,
+      "console_output": "Gen 1/5 | CNN 6/10 | 44.20%"
     }
   ],
   "full_experiment_completed": false,
-  "limitation": "Browser execution reached its budget while training was in progress. Subsequent evaluations, final results, plots and model weights were not available for verification. The record transcribes the observed Colab output; it is not the original experiment JSON."
+  "limitation": "Six evaluations were observed in the Colab console. Runtime CPU, reconnection pending at inspection; full results JSON and final figures not available. Transcription of console output, not original experiment JSON."
 }
