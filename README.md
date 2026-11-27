@@ -46,6 +46,12 @@ El Notebook también compara tres arquitecturas de ejemplo, visualiza padres y d
 | [test_genetic.py](tests/test_genetic.py) | Pruebas de arquitectura, genética y entrenamiento sintético |
 | [requirements.txt](requirements.txt) | Dependencias |
 
+## Ejecutar con GPU en Google Colab
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gaballs05/proyecto-4-gann-cifar10/blob/main/notebooks/Proyecto_4_GANN_CIFAR10.ipynb)
+
+Seleccionar GPU en el menú Entorno de ejecución y ejecutar todas las celdas. El Notebook descarga CIFAR-10 real y ejecuta las dos variantes y la CNN manual por defecto. Al completar, exporta un ZIP con métricas JSON, CSV y gráficas de los modelos realmente evaluados. Las configuraciones visuales previas al entrenamiento no constituyen evidencia de rendimiento.
+
 ## Ejecución
 
 ```bash
@@ -60,7 +66,7 @@ Para el grafo opcional de Torchview, instalar Graphviz en el sistema y comprobar
 
 GitHub renderiza Markdown y salidas guardadas, pero no ejecuta los widgets. Abrir el Notebook en Jupyter para interactuar.
 
-El experimento completo puede ejecutarse activando `RUN_FULL = True` en el Notebook o con:
+El experimento completo puede ejecutarse ejecutando el Notebook (por defecto `RUN_FULL = True`) o con:
 
 ```bash
 python -m src.ga_cifar10
