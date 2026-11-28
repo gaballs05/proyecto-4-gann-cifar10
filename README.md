@@ -2,6 +2,8 @@
 
 **Proyecto 4 · Aprendizaje Máquina · Otoño 2026**
 
+**Integrantes:** Javier Uceix y Gabriel Vallejo Castro
+
 ## Introducción
 
 A diferencia de los proyectos anteriores, en los cuales entrenábamos redes neuronales con arquitecturas previamente definidas, en este proyecto desarrollamos un algoritmo genético capaz de explorar, construir y evaluar distintas arquitecturas de redes neuronales convolucionales (CNN), con el objetivo de identificar la configuración que presente el mejor desempeño en la clasificación de imágenes.
