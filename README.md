@@ -2,7 +2,7 @@
 
 **Proyecto 4 · Aprendizaje Máquina · Otoño 2026**
 
-**Integrantes:** Javier Uceix y Gabriel Vallejo Castro
+**Integrantes:** Javier Uc Ix y Gabriel Vallejo Castro
 
 ## Introducción
 
