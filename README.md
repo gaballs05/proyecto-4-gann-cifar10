@@ -6,9 +6,9 @@
 
 ## Introducción
 
-A diferencia de los proyectos anteriores, en los cuales entrenábamos redes neuronales con arquitecturas previamente definidas, en este proyecto desarrollamos un algoritmo genético capaz de explorar, construir y evaluar distintas arquitecturas de redes neuronales convolucionales (CNN), con el objetivo de identificar la configuración que presente el mejor desempeño en la clasificación de imágenes.
+En los proyectos anteriores partíamos de una arquitectura ya definida. Para este proyecto cambiamos ese enfoque: usamos un algoritmo genético para buscar una CNN que clasifique las imágenes de CIFAR-10 mejor que una red diseñada de forma manual.
 
-La búsqueda abarca dos niveles de optimización: Adam ajusta los pesos de cada red, mientras que el algoritmo genético explora el espacio de arquitecturas e hiperparámetros. El desempeño de una arquitectura se determina mediante su precisión de validación después de cinco épocas.
+Adam se encarga de entrenar los pesos de cada CNN. El algoritmo genético decide qué arquitectura probar después. Para comparar las redes usamos su accuracy de validación al terminar cinco épocas.
 
 ## Objetivos
 
@@ -32,9 +32,9 @@ Cada bloque aplica convolución, ReLU y pooling. La clasificación final utiliza
 
 ### Implementación del cromosoma y la CNN dinámica
 
-El código siguiente se extrae de [`src/ga_cifar10.py`](src/ga_cifar10.py). Los fragmentos reproducen la implementación del proyecto; las importaciones y funciones auxiliares se conservan en sus módulos originales.
+La implementación está en [`src/ga_cifar10.py`](src/ga_cifar10.py). Aquí se muestran las funciones principales.
 
-**Codificación de los genes.** La clase valida los límites de cada hiperparámetro y mantiene cuatro posiciones de filtros para permitir el cruce entre arquitecturas de diferente profundidad.
+**Cromosoma.** Guardamos cuatro posiciones de filtros aunque la red tenga dos o tres bloques. Así podemos cruzar dos arquitecturas de diferente profundidad sin cambiar el tamaño del cromosoma.
 
 ```python
 @dataclass(frozen=True)
@@ -55,9 +55,7 @@ class Chromosome:
             raise ValueError("Cromosoma inválido")
 ```
 
-
-
-**Construcción de la red.** El cromosoma determina la cantidad de bloques, sus canales, el kernel, el pooling y el dropout. La última capa devuelve diez logits, uno por clase de CIFAR-10.
+**Construcción de la CNN.** El ciclo crea tantos bloques como indique `genes.blocks`. Al final se obtienen diez logits, uno por cada clase de CIFAR-10.
 
 ```python
 class DynamicCNN(nn.Module):
@@ -78,7 +76,6 @@ class DynamicCNN(nn.Module):
         return self.classifier(self.features(x))
 ```
 
-
 ### 1.1 Comparación estructural
 
 ![Comparación de redes con dos, tres y cuatro bloques](docs/figures/architecture_comparison.svg)
@@ -87,7 +84,7 @@ class DynamicCNN(nn.Module):
 
 ### 1.2 Población inicial
 
-La función `random_chromosome` genera las configuraciones iniciales dentro de los dominios definidos. La tasa de aprendizaje se muestrea en escala logarítmica.
+Para la primera generación usamos `random_chromosome`. El learning rate se genera en escala logarítmica porque puede variar entre 0.0001 y 0.01.
 
 ```python
 def random_chromosome(rng):
@@ -96,7 +93,6 @@ def random_chromosome(rng):
                       rng.choice(KERNELS), rng.choice(POOLS),
                       rng.uniform(.1, .5), 10 ** rng.uniform(-4, -2))
 ```
-
 
 ![Diez arquitecturas de la población inicial](docs/figures/initial_population.svg)
 
@@ -121,7 +117,7 @@ Las dos variantes parten de la misma población inicial. Se conservan la partici
 
 ### 2.1 Carga y partición de CIFAR-10
 
-La normalización se aplica antes de formar los lotes. La permutación reproducible con semilla 42 crea dos subconjuntos disjuntos; las 10 000 imágenes de prueba oficiales no intervienen en esta evaluación.
+Normalizamos las imágenes y usamos la semilla 42 para repetir la misma división de datos en ambas variantes. Las imágenes de entrenamiento y validación no se repiten entre los dos subconjuntos. No usamos las 10 000 imágenes oficiales de prueba.
 
 ```python
 def load_cifar10(data_dir="data", train_size=10000, val_size=2000, batch_size=128, seed=42):
@@ -137,11 +133,9 @@ def load_cifar10(data_dir="data", train_size=10000, val_size=2000, batch_size=12
             DataLoader(Subset(dataset, indices[train_size:train_size+val_size]), batch_size=batch_size))
 ```
 
-
-
 ### 2.2 Operadores del algoritmo genético
 
-**Selección por torneo.** Se muestrean tres candidatos y se elige el de mayor precisión de validación.
+**Selección por torneo.** Tomamos tres individuos al azar y elegimos como padre al que tenga mayor accuracy.
 
 ```python
 def tournament(population, scores, rng, size=3):
@@ -149,8 +143,7 @@ def tournament(population, scores, rng, size=3):
     return population[max(indices, key=lambda i: scores[i])]
 ```
 
-
-**Cruce uniforme.** Cada componente del cromosoma se hereda de uno de los dos padres.
+**Cruce uniforme.** Para cada gen elegimos el valor de uno de los dos padres al azar.
 
 ```python
 def crossover(a, b, rng):
@@ -160,8 +153,7 @@ def crossover(a, b, rng):
                       rng.choice((a.dropout, b.dropout)), rng.choice((a.learning_rate, b.learning_rate)))
 ```
 
-
-**Mutación.** Se introducen cambios con probabilidad de 0.15 por gen, manteniendo los hiperparámetros en sus dominios válidos.
+**Mutación.** Cada gen tiene un 15 % de probabilidad de cambiar. Los valores de dropout y learning rate se mantienen dentro de los límites establecidos.
 
 ```python
 def mutate(g, rng, probability=.15):
@@ -177,8 +169,7 @@ def mutate(g, rng, probability=.15):
         min(1e-2, max(1e-4, g.learning_rate * 10 ** rng.uniform(-.4, .4))) if rng.random() < probability else g.learning_rate)
 ```
 
-
-**Elitismo y renovación.** Se preserva una arquitectura si `elite_count=1`; con `elite_count=0` toda la población se genera mediante selección, cruce y mutación. El entrenamiento posterior vuelve a evaluar cada individuo desde cero.
+**Elitismo.** Con `elite_count=1` conservamos el mejor cromosoma y generamos nueve hijos. Con `elite_count=0` generamos los diez. En ambos casos entrenamos las redes desde cero, incluso la élite.
 
 ```python
 def next_generation(population, scores, rng, elite_count=1, mutation_rate=.15):
@@ -192,11 +183,9 @@ def next_generation(population, scores, rng, elite_count=1, mutation_rate=.15):
     return children
 ```
 
-
-
 ### 2.3 Entrenamiento y cálculo del fitness
 
-El experimento publicado utilizó [`src/distributed_experiment.py`](src/distributed_experiment.py). La función siguiente realiza el entrenamiento efectivo de cada candidato durante cinco épocas y registra pérdida, aciertos, precisión de validación, tiempo y configuración. El fitness se calcula con las 2 000 imágenes reservadas para validación.
+Para los entrenamientos usamos [`src/distributed_experiment.py`](src/distributed_experiment.py). `train_candidate` entrena una CNN durante cinco épocas, guarda la pérdida de cada época y cuenta los aciertos sobre las 2 000 imágenes de validación. El fitness es el porcentaje de esos aciertos.
 
 ```python
 def train_candidate(genes):
@@ -231,11 +220,9 @@ def train_candidate(genes):
         "torch_version":torch.__version__,"device":str(device),"seed":SEED,"chromosome":asdict(genes)}
 ```
 
-
-
 ### 2.4 Ejecución de las dos variantes
 
-Se inicializan ambas poblaciones con los mismos cromosomas y estado aleatorio. Cada trabajador independiente recibe un individuo, entrena la CNN y guarda su registro y sus pesos.
+Las dos variantes empiezan con los mismos diez cromosomas. Distribuimos el entrenamiento en GitHub Actions para no tener que procesar los 101 modelos de forma consecutiva. Cada tarea guarda las métricas y los pesos de una CNN.
 
 ```python
 def initialize():
@@ -243,8 +230,6 @@ def initialize():
     pop=[asdict(random_chromosome(rng)) for _ in range(10)]
     write("state/state.json",{v:{"population":pop,"rng":rng.getstate(),"history":[],"individuals":[]} for v in VARIANTS})
 ```
-
-
 
 ```python
 def worker(variant,generation,individual):
@@ -260,8 +245,7 @@ def worker(variant,generation,individual):
                "worker/model.pt")
 ```
 
-
-La consolidación por generación reúne los diez registros de cada variante, calcula máximo y promedio de fitness y selecciona la mejor arquitectura. En la quinta generación guarda los pesos del ganador; en las anteriores crea la siguiente población. El siguiente fragmento pertenece al interior de `aggregate` (se ajustó únicamente la indentación para facilitar la lectura).
+Una vez entrenadas las diez CNN de una variante, calculamos el fitness máximo y el promedio. Repetimos el proceso hasta la quinta generación, en la que guardamos los pesos del ganador. Este fragmento corresponde a la función `aggregate`, con la indentación ajustada para mostrarlo por separado.
 
 ```python
 scores=[r["accuracy"] for r in records]
@@ -280,18 +264,17 @@ else:
     s["rng"]=rng.getstate()
 ```
 
-
 La [CNN convencional](results/baseline_architecture.png) utiliza una configuración fija definida en el mismo módulo genético.
 
 ```python
 BASELINE = Chromosome(3, (32,64,128,128), 3, "max", .25, .001)
 ```
 
-
 El [workflow distribuido](.github/workflows/distributed.yml) coordina los trabajadores y la consolidación; las gráficas y los archivos de resultados se generan posteriormente a partir de sus registros.
+
 ## 3. Evidencia de construcción
 
-La ejecución estructural en PyTorch 2.10.0 (CPU) verificó diez individuos de la población inicial y doce combinaciones adicionales de profundidad, kernel y pooling. Todas las redes produjeron diez logits.
+Antes del entrenamiento comprobamos en PyTorch 2.10.0 (CPU) las diez redes iniciales y otras doce combinaciones de profundidad, kernel y pooling. Las 22 redes devolvieron diez logits.
 
 | Individuo | Bloques | Filtros activos | Kernel | Parámetros entrenables |
 |---|---:|---|---|---:|
@@ -299,7 +282,7 @@ La ejecución estructural en PyTorch 2.10.0 (CPU) verificó diez individuos de l
 | 08 | 3 | 32, 64, 64 | 5 × 5 | 156 810 |
 | 01 | 4 | 32, 32, 128, 64 | 3 × 3 | 121 578 |
 
-Estos valores corresponden a la estructura de las redes; las métricas experimentales obtenidas mediante entrenamiento se presentan a continuación.
+El individuo 01 tiene cuatro bloques y menos parámetros que el 08, que tiene tres. Por eso no basta contar las capas para conocer el tamaño de una CNN.
 
 ## 4. Resultados experimentales
 
@@ -341,9 +324,9 @@ Las figuras de todas las generaciones se encuentran en [results](results/). Los 
 
 ## 5. Discusión y conclusiones
 
-En esta ejecución, ambas estrategias de búsqueda superaron la CNN manual. La variante con elitismo obtuvo una precisión máxima 0.65 puntos porcentuales superior a la variante sin elitismo y un promedio final 7.02 puntos superior. En la variante sin elitismo, el máximo descendió en la segunda generación antes de recuperarse; el promedio también fluctuó. Estos resultados ilustran el efecto de preservar candidatos competitivos, sin demostrar una superioridad universal del elitismo.
+Las dos búsquedas obtuvieron mejores resultados que la CNN manual. La diferencia entre sus mejores redes fue de solo 0.65 puntos porcentuales a favor del elitismo. La diferencia más clara aparece al comparar el promedio de la quinta generación: 47.84 % con elitismo frente a 40.82 % sin elitismo (7.02 puntos). También observamos que, sin elitismo, el mejor fitness cayó de 45.25 % a 42.85 % en la segunda generación y luego se recuperó.
 
-La búsqueda permitió descubrir arquitecturas e hiperparámetros sin fijarlos manualmente de antemano. Los resultados corresponden a la partición de validación de 2 000 imágenes, no al conjunto de prueba independiente. Una sola ejecución por estrategia, cinco épocas por modelo y el subconjunto de entrenamiento limitan la generalización estadística de las conclusiones. Las métricas deben interpretarse dentro de ese presupuesto experimental.
+En nuestro experimento, conservar el mejor cromosoma ayudó a mantener un mejor promedio de la población. No podemos afirmar que siempre vaya a funcionar mejor: solo hicimos una ejecución por variante, con cinco épocas por CNN y 10 000 imágenes de entrenamiento. Además, los porcentajes corresponden a las 2 000 imágenes de validación, no a la prueba oficial de CIFAR-10. Para comprobar la generalización haría falta evaluar los modelos en ese conjunto independiente.
 
 Los registros completos permiten reproducir el análisis: [comparación](results/comparison.csv), [individuos con elitismo](results/elitism_individuals.csv), [individuos sin elitismo](results/no_elitism_individuals.csv), [generaciones con elitismo](results/elitism_generations.csv) y [generaciones sin elitismo](results/no_elitism_generations.csv).
 
